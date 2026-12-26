@@ -1,11 +1,12 @@
 import os
-from http.server import BaseHTTPRequestHandler, HTTPServer
 from html import escape
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         message = escape(os.getenv("APP_MESSAGE", "Hello from Docker!"))
-        body = f"<h1>{message}</h1>".encode("utf-8")
+        body = f"<h1>{message}</h1>".encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
